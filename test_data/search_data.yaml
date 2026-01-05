@@ -1,0 +1,22 @@
+# Amazon Search Test Data
+# Data-driven test parameters
+# Note: Prices are in local currency (ILS for Israel region)
+
+test_scenarios:
+  - scenario_name: "Wireless Mouse Under Budget"
+    search_term: "wireless mouse"
+    max_price: 120
+    budget_per_item: 120
+    items_count: 3
+    
+  - scenario_name: "Wireless Keyboard Under Budget"
+    search_term: "wireless keyboard"
+    max_price: 150
+    budget_per_item: 150
+    items_count: 3
+    
+  - scenario_name: "Bluetooth Earphones Under Budget"
+    search_term: "bluetooth earphones"
+    max_price: 150
+    budget_per_item: 150
+    items_count: 3
