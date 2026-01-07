@@ -1,0 +1,7 @@
+# CSV format for test data
+# scenario_name,search_term,max_price,budget_per_item,items_count,description
+Wireless Mouse Under Budget,wireless mouse,120,120,3,Search for wireless mouse products under $120
+Wireless Keyboard Under Budget,wireless keyboard,150,150,3,Search for wireless keyboard products under $150
+Bluetooth Earphones Under Budget,bluetooth earphones,150,150,3,Search for bluetooth earphones under $150
+USB Cable Budget Test,usb c cable,50,50,5,Search for USB-C cables under $50
+Phone Charger Test,phone charger,80,80,4,Search for phone chargers under $80

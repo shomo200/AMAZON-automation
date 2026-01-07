@@ -1,0 +1,42 @@
+{
+  "test_scenarios": [
+    {
+      "scenario_name": "Wireless Mouse Under Budget",
+      "search_term": "wireless mouse",
+      "max_price": 120,
+      "budget_per_item": 120,
+      "items_count": 3,
+      "description": "Search for wireless mouse products under $120"
+    },
+    {
+      "scenario_name": "Wireless Keyboard Under Budget",
+      "search_term": "wireless keyboard",
+      "max_price": 150,
+      "budget_per_item": 150,
+      "items_count": 3,
+      "description": "Search for wireless keyboard products under $150"
+    },
+    {
+      "scenario_name": "Bluetooth Earphones Under Budget",
+      "search_term": "bluetooth earphones",
+      "max_price": 150,
+      "budget_per_item": 150,
+      "items_count": 3,
+      "description": "Search for bluetooth earphones under $150"
+    },
+    {
+      "scenario_name": "USB Cable Budget Test",
+      "search_term": "usb c cable",
+      "max_price": 50,
+      "budget_per_item": 50,
+      "items_count": 5,
+      "description": "Search for USB-C cables under $50 - higher item count"
+    }
+  ],
+  "test_config": {
+    "default_currency": "USD",
+    "max_retries": 3,
+    "screenshot_on_failure": true,
+    "enable_traces": true
+  }
+}

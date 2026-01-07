@@ -4,6 +4,7 @@ Handles product details and add to cart functionality
 """
 from pages.base_page import BasePage
 import time
+import random
 
 
 class AmazonProductPage(BasePage):
@@ -45,7 +46,7 @@ class AmazonProductPage(BasePage):
         return "$0.00"
     
     def select_first_variant_if_exists(self):
-        """Select first available variant if product has variants"""
+        """Select random available variant if product has variants"""
         try:
             dropdowns = self.page.locator(self.VARIANT_DROPDOWN)
             count = dropdowns.count()
@@ -55,10 +56,29 @@ class AmazonProductPage(BasePage):
                 for i in range(count):
                     dropdown = dropdowns.nth(i)
                     if dropdown.is_visible():
-                        # Select second option (first is usually "Select...")
-                        dropdown.select_option(index=1)
-                        time.sleep(0.5)
-                print("Selected first available variant")
+                        # Get all available options
+                        options = dropdown.locator('option').all()
+                        available_options = []
+                        
+                        for idx, option in enumerate(options):
+                            # Skip first option (usually "Select...") and disabled options
+                            if idx > 0 and not option.is_disabled():
+                                available_options.append(idx)
+                        
+                        if available_options:
+                            # Select a random option from available ones
+                            selected_idx = random.choice(available_options)
+                            dropdown.select_option(index=selected_idx)
+                            selected_text = options[selected_idx].inner_text()
+                            print(f"  ✓ Randomly selected: {selected_text}")
+                            time.sleep(0.5)
+                        else:
+                            # Fallback to second option if no available options found
+                            dropdown.select_option(index=1)
+                            print(f"  ✓ Selected default option")
+                            time.sleep(0.5)
+                            
+                print("Variant selection completed")
         except Exception as e:
             print(f"No variants or could not select: {e}")
     
