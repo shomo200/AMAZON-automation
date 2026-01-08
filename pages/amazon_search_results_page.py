@@ -11,16 +11,16 @@ import time
 class AmazonSearchResultsPage(BasePage):
     """Amazon Search Results Page class with smart filtering and pagination"""
     
-    # Locators - Amazon's stable selectors
-    RESULT_ITEMS = 'div[data-component-type="s-search-result"]'
-    ITEM_TITLE = 'h2 a span'
-    ITEM_PRICE = 'span.a-price span.a-offscreen'
-    ITEM_LINK = 'h2 a'  # Simplified - just any <a> inside <h2>
-    NEXT_PAGE_BUTTON = 'a.s-pagination-next'
-    RESULTS_COUNT = 'span.s-pagination-item.s-pagination-disabled'
-    NO_RESULTS = 'span.a-size-medium.a-color-base'
-    SORT_DROPDOWN = 'span#a-autoid-0-announce'
-    SORT_PRICE_LOW = 'a#s-result-sort-select_1'  # Price: Low to High
+    # Locators - XPath
+    RESULT_ITEMS = '//div[@data-component-type="s-search-result"]'
+    ITEM_TITLE = '//h2//a//span'
+    ITEM_PRICE = '//span[contains(@class, "a-price")]//span[contains(@class, "a-offscreen")]'
+    ITEM_LINK = '//h2//a'
+    NEXT_PAGE_BUTTON = '//a[contains(@class, "s-pagination-next")]'
+    RESULTS_COUNT = '//span[contains(@class, "s-pagination-item") and contains(@class, "s-pagination-disabled")]'
+    NO_RESULTS = '//span[contains(@class, "a-size-medium") and contains(@class, "a-color-base")]'
+    SORT_DROPDOWN = '//span[@id="a-autoid-0-announce"]'
+    SORT_PRICE_LOW = '//a[@id="s-result-sort-select_1"]'
     
     def __init__(self, page):
         """
@@ -163,10 +163,10 @@ class AmazonSearchResultsPage(BasePage):
                         # Get item link - try multiple selectors for different Amazon versions
                         link_element = None
                         link_selectors = [
-                            'h2 a',  # Standard Amazon
-                            'a.a-link-normal',  # Any link with class
-                            'a[href*="/dp/"]',  # Any link to product page
-                            'a',  # Last resort: any link
+                            '//h2//a',  # Standard Amazon
+                            '//a[contains(@class, "a-link-normal")]',  # Any link with class
+                            '//a[contains(@href, "/dp/")]',  # Any link to product page
+                            '//a',  # Last resort: any link
                         ]
                         
                         for selector in link_selectors:

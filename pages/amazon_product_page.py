@@ -10,13 +10,13 @@ import random
 class AmazonProductPage(BasePage):
     """Amazon Product Page class"""
     
-    # Locators
-    PRODUCT_TITLE = 'span#productTitle'
-    PRODUCT_PRICE = 'span.a-price span.a-offscreen'
-    ADD_TO_CART_BUTTON = 'input#add-to-cart-button'
-    QUANTITY_DROPDOWN = 'select#quantity'
-    SUCCESS_MESSAGE = 'div#attachDisplayAddBaseAlert, span.a-size-medium-plus'
-    VARIANT_DROPDOWN = 'select.a-native-dropdown'
+    # Locators (XPath)
+    PRODUCT_TITLE = '//span[@id="productTitle"]'
+    PRODUCT_PRICE = '//span[contains(@class, "a-price")]//span[contains(@class, "a-offscreen")]'
+    ADD_TO_CART_BUTTON = '//input[@id="add-to-cart-button"]'
+    QUANTITY_DROPDOWN = '//select[@id="quantity"]'
+    SUCCESS_MESSAGE = '//div[@id="attachDisplayAddBaseAlert"] | //span[contains(@class, "a-size-medium-plus")]'
+    VARIANT_DROPDOWN = '//select[contains(@class, "a-native-dropdown")]'
     
     def __init__(self, page):
         """
@@ -95,11 +95,11 @@ class AmazonProductPage(BasePage):
             
             # Try multiple selectors for Add to Cart button (different Amazon regions)
             add_to_cart_selectors = [
-                'input#add-to-cart-button',
-                'input[name="submit.add-to-cart"]',
-                '#add-to-cart-button',
-                'button[name="submit.add-to-cart"]',
-                'input.a-button-input[type="submit"]',
+                '//input[@id="add-to-cart-button"]',
+                '//input[@name="submit.add-to-cart"]',
+                '//*[@id="add-to-cart-button"]',
+                '//button[@name="submit.add-to-cart"]',
+                '//input[contains(@class, "a-button-input") and @type="submit"]',
             ]
             
             button_found = False

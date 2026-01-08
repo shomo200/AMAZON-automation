@@ -9,13 +9,13 @@ import re
 class AmazonCartPage(BasePage):
     """Amazon Cart Page class"""
     
-    # Locators
-    CART_ITEMS = 'div.sc-list-item'
-    CART_ITEM_TITLE = 'span.sc-product-title'
-    CART_ITEM_PRICE = 'span.sc-price'
-    CART_COUNT = 'span#nav-cart-count'
-    SUBTOTAL = 'span#sc-subtotal-amount-activecart span.a-color-price'
-    EMPTY_CART_MESSAGE = 'div.a-row.sc-your-amazon-cart-is-empty'
+    # Locators (XPath)
+    CART_ITEMS = '//div[contains(@class, "sc-list-item")]'
+    CART_ITEM_TITLE = '//span[contains(@class, "sc-product-title")]'
+    CART_ITEM_PRICE = '//span[contains(@class, "sc-price")]'
+    CART_COUNT = '//span[@id="nav-cart-count"]'
+    SUBTOTAL = '//span[@id="sc-subtotal-amount-activecart"]//span[contains(@class, "a-color-price")]'
+    EMPTY_CART_MESSAGE = '//div[contains(@class, "a-row") and contains(@class, "sc-your-amazon-cart-is-empty")]'
     
     def __init__(self, page):
         """

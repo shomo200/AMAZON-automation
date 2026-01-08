@@ -9,11 +9,11 @@ from utils.config import AMAZON_BASE_URL
 class AmazonHomePage(BasePage):
     """Amazon Home Page class following POM pattern"""
     
-    # Locators
-    SEARCH_INPUT = 'input#twotabsearchtextbox'
-    SEARCH_BUTTON = 'input#nav-search-submit-button'
-    LOGO = 'a#nav-logo-sprites'
-    CART_ICON = 'a#nav-cart'
+    # Locators (XPath)
+    SEARCH_INPUT = '//input[@id="twotabsearchtextbox"]'
+    SEARCH_BUTTON = '//input[@id="nav-search-submit-button"]'
+    LOGO = '//a[@id="nav-logo-sprites"]'
+    CART_ICON = '//a[@id="nav-cart"]'
     
     def __init__(self, page):
         """

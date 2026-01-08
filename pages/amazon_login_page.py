@@ -10,18 +10,18 @@ import time
 class AmazonLoginPage(BasePage):
     """Amazon Login Page class for authentication"""
     
-    # Locators
-    SIGN_IN_BUTTON = 'a#nav-link-accountList'
-    EMAIL_INPUT = 'input#ap_email'
-    CONTINUE_BUTTON = 'input#continue'
-    PASSWORD_INPUT = 'input#ap_password'
-    SIGN_IN_SUBMIT = 'input#signInSubmit'
-    ERROR_MESSAGE = 'div#auth-error-message-box'
-    ACCOUNT_NAME = 'span#nav-link-accountList-nav-line-1'
-    CAPTCHA = 'div.a-row.a-text-center img'
+    # Locators (XPath)
+    SIGN_IN_BUTTON = '//a[@id="nav-link-accountList"]'
+    EMAIL_INPUT = '//input[@id="ap_email"]'
+    CONTINUE_BUTTON = '//input[@id="continue"]'
+    PASSWORD_INPUT = '//input[@id="ap_password"]'
+    SIGN_IN_SUBMIT = '//input[@id="signInSubmit"]'
+    ERROR_MESSAGE = '//div[@id="auth-error-message-box"]'
+    ACCOUNT_NAME = '//span[@id="nav-link-accountList-nav-line-1"]'
+    CAPTCHA = '//div[contains(@class, "a-row") and contains(@class, "a-text-center")]//img'
     
     # Guest checkout
-    GUEST_EMAIL_INPUT = 'input[name="email"]'
+    GUEST_EMAIL_INPUT = '//input[@name="email"]'
     
     def __init__(self, page):
         """
@@ -167,7 +167,7 @@ class AmazonLoginPage(BasePage):
                 time.sleep(1)
                 
                 # Click sign out
-                sign_out_link = 'a#nav-item-signout'
+                sign_out_link = '//a[@id="nav-item-signout"]'
                 if self.is_visible(sign_out_link, timeout=3000):
                     self.click_element(sign_out_link)
                     time.sleep(2)
